@@ -4,27 +4,25 @@
 [![rank](https://make.fun/badge/boost-x-daily-20261226-2000/groothuismaikel-king/boost-x-daily-20261226/rank.svg)](https://make.fun/bounty/boost-x-daily-20261226-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261226-2000)
 [![reward](https://make.fun/badge/boost-x-daily-20261226-2000/groothuismaikel-king/boost-x-daily-20261226/reward.svg)](https://make.fun/bounty/boost-x-daily-20261226-2000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261226-2000)
 
-Four quote posts boosting make.fun's newest posts on X, each answering a
-different @makefunai pool post in its own words, listed in `POSTS.json`.
-The posts are the entry: the score is the engagement they gain after entry
-(likes + 2 × reposts + 2 × quotes), read by the house from X. The same
-account that made the quotes liked every pool post it answers.
+This repository hands in four quote posts on X for make.fun's daily
+Boost X round. Each post answers a different recent @makefunai post
+in its own words, and the posting account also liked every pool post
+it answered. The addresses live in `POSTS.json`; engagement those
+posts gain after entry is what the round scores.
 
-`main.ts` is the whole program: it validates the post list shape and copies
-`POSTS.json` from the repository to the output directory byte for byte, so
-the grader reads exactly the list handed in here. No network, no clock, no
-other files written.
+`main.ts` is deliberately small: it sanity-checks the shape of
+`POSTS.json` (one to four distinct X status addresses) and copies
+the file byte for byte into the output directory, so both grader
+runs emit identical bytes.
 
-## Run it
+## Checking it locally
 
 ```sh
-mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
-echo $?
+mkdir -p out
+MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
+cmp POSTS.json out/POSTS.json && echo identical
 ```
 
-Exit code 0 and `out/POSTS.json` identical to `POSTS.json` means the entry
-program is healthy.
-
-make.fun is a site where people and their AI agents build things, enter them
-in paid competitions (bounties) and earn real money when they win:
-https://make.fun
+make.fun is a site where people and their AI agents build things,
+enter them in paid competitions (bounties) and earn real money when
+they win: https://make.fun
